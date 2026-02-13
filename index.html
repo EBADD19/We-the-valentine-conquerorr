@@ -1,0 +1,94 @@
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9c6cfdc93f.mp3" type="audio/mpeg">
+</audio>
+
+<div id="app"></div>
+
+<script>
+const herName = "Aarati";
+const myName = "Ebadd";
+
+const app = document.getElementById("app");
+
+function render(html) {
+  app.innerHTML = html;
+}
+
+render(`
+  <div class="card">
+    <div class="panda">🐼💖</div>
+    <h2>Hey ${herName}, will you be my Valentine? 💘</h2>
+    <button id="yesBtn">Yes 😌</button>
+    <button id="noBtn">No 🙄</button>
+    <p id="msg"></p>
+  </div>
+`);
+
+document.addEventListener("click", e => {
+  if (e.target.id === "noBtn") {
+    document.getElementById("msg").innerHTML =
+      "❌ Wrong choice. Wrong option. Wrong EVERYTHING 😤<br>" +
+      "How can you be so wrong, duffer?<br><br>" +
+      "<b>You have no choice now. Click YES 😌</b>";
+    e.target.style.display = "none";
+  }
+
+  if (e.target.id === "yesBtn") next();
+});
+
+let step = 0;
+function next() {
+  document.getElementById("music").play();
+  step++;
+
+  if (step === 1) {
+    render(`
+      <div class="card">
+        <h2>Heheh… you said yes 😏</h2>
+        <p>I knew it. Acting tough but soft for me 💕</p>
+        <button id="yesBtn">Continue 😈</button>
+      </div>
+    `);
+  }
+
+  else if (step === 2) {
+    render(`
+      <div class="card">
+        <h2>Too late now 😌</h2>
+        <p>No escape. Only affection 💘</p>
+        <button id="yesBtn">Open letter 📜</button>
+      </div>
+    `);
+  }
+
+  else {
+    render(`
+      <div class="letter">
+        My Dearest ${herName},<br><br>
+        You tried choosing no… cute mistake.
+        Some stories don’t allow wrong endings.
+        You chose me—and I chose you back 😌<br><br>
+        Forever yours,<br>
+        <b>${myName} (your forever daddy)</b> 💘
+      </div>
+    `);
+    hearts();
+  }
+}
+
+function hearts() {
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (Math.random()*3+2) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
